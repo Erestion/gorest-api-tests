@@ -1,0 +1,32 @@
+$kind: http-request
+url: "{{base_url}}/users"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Test User\",\r
+
+    \    \"email\": \"{{email}}\",\r
+
+    \    \"status\": \"active\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("email", `test.${Date.now()}@example.com`);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", function () {
+          pm.response.to.have.status(201);
+      });
+
+      pm.test("User is created with the sent data", function () {
+          const user = pm.response.json();
+          pm.expect(user.email).to.eql(pm.collectionVariables.get("email"));
+          pm.expect(user.status).to.eql("active");
+          pm.collectionVariables.set("user_id", user.id);
+      });
+    language: text/javascript
+order: 2000

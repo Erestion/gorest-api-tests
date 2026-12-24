@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/users"
+method: POST
+body:
+  type: json
+  content: '{"name": "Test", "email": "not-an-email"}'
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 422", function () {
+          pm.response.to.have.status(422);
+      });
+
+      pm.test("Error points to email", function () {
+          const pointers = pm.response.json().errors.map((e) => e.pointer);
+          pm.expect(pointers).to.include("/email");
+      });
+    language: text/javascript
+order: 7000

@@ -48,7 +48,26 @@ npm test
 
 All 14 tests should pass. An internet connection is required because the tests call the live API.
 
+## Postman collection
+
+The same API is also tested with a Postman collection in `postman/collections/GoRest API tests`. It contains 7 requests with 13 checks: listing users, a full create, read, update and delete cycle, and two negative cases.
+
+Install the Postman CLI:
+
+```bash
+npm install -g postman-cli
+```
+
+Run the collection from the repository root, replacing `YOUR_TOKEN` with your GoRest token:
+
+```bash
+postman collection run "postman/collections/GoRest API tests" --env-var "base_url=https://gorest.co.in/public/v3" --env-var "token=YOUR_TOKEN"
+```
+
+Never save your token in the collection files.
+
 ## Troubleshooting
+
 
 - **401 Unauthorized:** the token in `.env` is missing, incomplete or revoked.
 - **403 Forbidden in CRUD tests:** the token lacks the `users:write` scope.
